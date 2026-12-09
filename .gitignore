@@ -1,0 +1,51 @@
+# Capturas, logs e dados locais
+logs/
+evidence/
+evidencias/
+*.log
+*.jsonl
+*.csv
+*.pcap
+*.pcapng
+
+# Ambiente e artefatos de build
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pio/
+build/
+dist/
+*.bin
+*.elf
+*.hex
+*.uf2
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.a
+*.map
+
+# Backups e arquivos locais
+.qa-backups/
+backups/
+*.flash
+*flash*.bin
+.env
+.env.*
+!.env.example
+*.tmp
+*.swp
+*.swo
+*~
+*.bak
+*.backup*
+*.orig
+*.rej
+
+# Conteúdo que nunca pertence ao pacote público
+firmware/source/
+firmware/build/
+firmware/.pio/

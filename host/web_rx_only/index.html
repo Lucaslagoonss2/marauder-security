@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030704">
+  <title>MARAUDER // Terminal Control Center v0.1.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='2' fill='%23020503' stroke='%2372ff83' stroke-width='2'/%3E%3Cpath d='M8 10l6 6-6 6M17 22h8' fill='none' stroke='%23a5ffad' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="boot-screen" id="boot-screen" aria-live="polite">
+    <div class="boot-frame">
+      <div class="boot-kicker"><span class="boot-kicker-mark">&gt;</span> marauder@local:~$ ./marauder --initialize <span>//</span> LOCAL NODE</div>
+      <div class="boot-art-stage" aria-live="polite">
+        <figure class="wired-art-panel" id="boot-art-panel">
+          <figcaption id="boot-art-caption">THE WIRED // ASCII SIGNAL</figcaption>
+          <pre id="boot-art" class="wired-art wired-art--network" aria-label="The Wired ASCII artwork">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⢿⣿⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⣠⣤⣤⠀⠀⠀⠀⠀⣠⣴⣶⣾⣿⣿⣿⣿⣿⣶⣦⣄⡀⠀⠀⠀⠀⣠⣤⣄⡀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⢀⣴⣿⣿⣿⡿⠀⠀⢀⣴⣿⣿⣿⣿⣿⡿⠿⠿⠿⣿⣿⣿⣿⣿⣶⣄⠀⠀⢻⣿⣿⣿⣦⡀⠀⠀⠀⠀⠀
+⠀⠀⠀⢀⣴⣿⣿⣿⡿⠋⠀⠀⣰⣿⣿⣿⡿⠟⠉⠀⠀⠀⠀⠀⠀⠉⠛⢿⣿⣿⣿⣦⡀⠀⠙⢿⣿⣿⣿⣧⡀⠀⠀⠀
+⠀⢀⣴⣿⣿⣿⡿⠋⠀⠀⠀⣼⣿⣿⣿⠟⠀⠀⠀⢀⣀⣤⣤⣄⡀⠀⠀⠀⠙⣿⣿⣿⣷⠀⠀⠀⠙⢿⣿⣿⣿⣦⡀⠀
+⢠⣾⣿⣿⡿⠋⠀⠀⠀⠀⢠⣿⣿⣿⠏⠀⠀⠀⣴⣿⣿⣿⣿⣿⣿⣶⡀⠀⠀⠘⣿⣿⣿⡇⠀⠀⠀⠀⠙⢿⣿⣿⣿⣆
+⣿⣿⣿⡟⠁⠀⠀⠀⠀⠀⢸⣿⣿⣿⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣷⠀⠀⠀⢻⣿⣿⣿⠀⠀⠀⠀⠀⠀⠹⣿⣿⣿
+⢻⣿⣿⣷⡀⠀⠀⠀⠀⠀⢸⣿⣿⣿⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⡿⠀⠀⠀⣸⣿⣿⣿⠀⠀⠀⠀⠀⢀⣼⣿⣿⡿
+⠀⠻⣿⣿⣿⣦⡀⠀⠀⠀⠸⣿⣿⣿⡆⠀⠀⠀⢻⣿⣿⣿⣿⣿⣿⡿⠁⠀⠀⢠⣿⣿⣿⡇⠀⠀⠀⠀⣠⣾⣿⣿⡟⠁
+⠀⠀⠘⢿⣿⣿⣿⣦⡀⠀⠀⢻⣿⣿⣿⣆⠀⠀⠀⠈⠙⠛⠛⠛⠁⠀⠀⠀⣠⣿⣿⣿⡿⠀⠀⢀⣴⣿⣿⣿⡿⠋⠀⠀
+⠀⢀⣀⣀⡙⠻⣿⣿⣿⣷⣄⠀⠻⣿⣿⣿⣷⣤⡀⠀⠀⠀⠀⠀⠀⢀⣠⣾⣿⣿⣿⡟⠁⢠⣴⣿⣿⣿⡿⢋⣠⣤⣀⠀
+⢠⣿⣿⣿⣿⠀⠈⠛⠿⣿⡿⠀⠀⠘⠻⣿⣿⣿⣿⣷⡄⠀⠀⢀⣾⣿⣿⣿⣿⡿⠋⠀⠀⢻⣿⡿⠟⠉⠀⣾⣿⣿⣿⡇
+⠈⠿⣿⣿⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⣿⣿⣿⡇⠀⠀⢸⣿⣿⣿⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⠿⠿⠿⠃
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⡇⠀⠀⢸⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⡇⠀⠀⢸⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣄⠀⠀⠀⠀⠀⠀⣿⣿⣿⡇⠀⠀⢸⣿⣿⣿⠀⠀⠀⠀⠀⠀⣀⣤⡄⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣦⣄⣀⣀⣴⣿⣿⣿⡇⠀⠀⢸⣿⣿⣿⣧⣀⢀⣠⣴⣾⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠁⠀⠀⠀⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⠛⠿⠿⠛⠛⠉⠀⠀⠀⠀⠀⠀⠈⠛⠛⠿⠿⠟⠛⠉⠁</pre>
+        </figure>
+      </div>
+      <div class="boot-title" id="boot-title">THE WIRED</div>
+      <div class="boot-message" id="boot-message">ESTABLISHING NAVI LINK...</div>
+      <div class="boot-track"><span id="boot-progress"></span></div>
+      <div class="boot-percent-row"><span class="boot-node">NODE_01 // LOCAL UPLINK</span><span class="boot-percent" id="boot-percent">00%</span></div>
+    </div>
+  </div>
+
+  <div class="app-shell" id="app-shell" aria-hidden="true">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-label="MARAUDER terminal icon" title="MARAUDER terminal">
+          <svg viewBox="0 0 28 28" role="img" aria-hidden="true">
+            <rect x="2.5" y="3.5" width="23" height="21" rx="1.5"></rect>
+            <path d="M7 10l4 4-4 4M14 18h7"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">MARAUDER</div>
+          <div class="brand-subtitle">TERMINAL CONTROL CENTER <span>／</span> NAVI NODE</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="top-indicator"><i class="dot dot-green"></i> LOCAL UI READY</div>
+        <div class="top-indicator" id="top-device-indicator"><i class="dot dot-amber"></i> DEMO DISCONNECTED</div>
+        <div class="clock" id="clock">--:--:--</div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-label">/usr/navi</div>
+        <button class="nav-item active" data-view="overview"><span class="nav-symbol">◈</span> ./overview <span class="nav-index">01</span></button>
+        <button class="nav-item" data-view="networks"><span class="nav-symbol">⌁</span> ./networks <span class="nav-index">02</span></button>
+        <button class="nav-item" data-view="console"><span class="nav-symbol">&gt;_</span> ./console <span class="nav-index">03</span></button>
+        <button class="nav-item" data-view="device"><span class="nav-symbol">▣</span> ./device <span class="nav-index">04</span></button>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-label">PROFILE</div>
+          <div class="profile-card">
+            <div class="profile-avatar">L</div>
+            <div><strong>MARAUDER SECURITY</strong><small>LOCAL OPERATOR</small></div>
+            <span class="profile-pulse"></span>
+          </div>
+          <div class="sidebar-version">MARAUDER TTY <span>v0.1.7</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="view active" id="view-overview">
+          <div class="page-heading">
+            <div><div class="eyebrow">marauder@local:~$ ./status</div><h1>SYSTEM <em>OVERVIEW</em></h1><p>Local terminal session initialized. Awaiting validated ESP32 link.</p></div>
+            <div class="heading-status"><span class="status-pill status-warn"><i></i> DEVICE NOT CONNECTED</span><span class="heading-code">NODE: MARAUDER-LOCAL</span></div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="cy-hud-card metric-card" style="--cy-hud: var(--cy-cyan)">
+              <div class="metric-top"><span class="cy-hud-card__index">[ 01 ]</span><span class="metric-icon">▣</span></div>
+              <div class="metric-label">DEVICE</div><div class="metric-value">ESP32 <small>WROOM-32</small></div><div class="metric-foot" id="metric-device-state"><span class="mini-dot amber"></span> NOT CONNECTED</div>
+            </article>
+            <article class="cy-hud-card metric-card" style="--cy-hud: var(--cy-green)">
+              <div class="metric-top"><span class="cy-hud-card__index">[ 02 ]</span><span class="metric-icon">⌁</span></div>
+              <div class="metric-label">SERIAL PORT</div><div class="metric-value">NOT SELECTED</div><div class="metric-foot" id="metric-serial-state"><span class="mini-dot amber"></span> NOT VERIFIED</div>
+            </article>
+            <article class="cy-hud-card metric-card" style="--cy-hud: var(--cy-pink)">
+              <div class="metric-top"><span class="cy-hud-card__index">[ 03 ]</span><span class="metric-icon">◉</span></div>
+              <div class="metric-label">RADIO PROFILE</div><div class="metric-value">PASSIVE</div><div class="metric-foot"><span class="mini-dot green"></span> UI POLICY</div>
+            </article>
+            <article class="cy-hud-card metric-card" style="--cy-hud: var(--cy-yellow)">
+              <div class="metric-top"><span class="cy-hud-card__index">[ 04 ]</span><span class="metric-icon">⌗</span></div>
+              <div class="metric-label">NETWORK TARGETS</div><div class="metric-value"><span id="metric-ap-count">00</span> <small>APs</small></div><div class="metric-foot" id="metric-ap-state"><span class="mini-dot muted-dot"></span> DEMO DATA NOT LOADED</div>
+            </article>
+          </div>
+
+          <div class="content-grid overview-grid">
+            <section class="panel network-panel">
+              <div class="panel-heading"><div><div class="eyebrow">marauder@local:~$ ./networks --list</div><h2>NETWORK <em>OBSERVATION</em></h2></div><span class="panel-tag">PASSIVE PROFILE</span></div>
+              <div class="table-wrap">
+                <table class="network-table">
+                  <thead><tr><th>SSID</th><th>BSSID</th><th>RSSI</th><th>CH</th><th>SECURITY</th></tr></thead>
+                  <tbody id="overview-network-rows"><tr class="empty-row"><td colspan="5"><span class="empty-glyph">⌁</span><strong>NO DEMO DATA</strong><small>Use CONNECT DEMO, then RUN DEMO SCAN. No radio activity occurs.</small></td></tr></tbody>
+                </table>
+              </div>
+              <div class="panel-footer"><span id="listen-mode">LISTEN MODE: INACTIVE</span><span id="data-source">DATA SOURCE: NONE</span></div>
+            </section>
+
+            <section class="panel activity-panel">
+              <div class="panel-heading"><div><div class="eyebrow">marauder@local:~$ tail -f /var/log/marauder</div><h2>SYSTEM <em>ACTIVITY</em></h2></div><span class="live-label"><i class="dot dot-green"></i> LOCAL</span></div>
+              <div class="activity-list" id="activity-list">
+                <div class="activity-entry"><time>BOOT</time><span class="activity-type ok">INFO</span><p>NAVI interface initialized.</p></div>
+                <div class="activity-entry"><time>BOOT</time><span class="activity-type ok">INFO</span><p>MARAUDER ACTIVE — UI preview mode.</p></div>
+                <div class="activity-entry"><time>BOOT</time><span class="activity-type warn">WAIT</span><p>ESP32 serial bridge not attached.</p></div>
+                <div class="activity-entry"><time>BOOT</time><span class="activity-type warn">CHECK</span><p>Firmware compatibility not verified.</p></div>
+              </div>
+              <div class="panel-footer"><span>LOCAL EVENT LOG</span><span id="event-count">04 EVENTS</span></div>
+            </section>
+          </div>
+
+          <div class="content-grid lower-grid">
+            <section class="panel quick-panel">
+              <div class="panel-heading"><div><div class="eyebrow">marauder@local:~$ ./control --demo</div><h2>QUICK <em>CONTROL</em></h2></div><span class="panel-tag">DEMO + LIVE RX</span></div>
+              <p class="panel-description">DEMO actions use fictional data only. The live serial link below is RECEIVE-ONLY: it displays ESP32 boot messages and never sends commands or activates the radio.</p>
+              <div class="serial-live-controls">
+                <label for="serial-port-input">LIVE SERIAL PORT</label>
+                <input id="serial-port-input" type="text" placeholder="COM3 /dev/cu.* /dev/ttyUSB*" spellcheck="false" autocomplete="off">
+                <button class="cy-button cy-button--primary" id="serial-connect-btn">CONNECT LIVE · RX ONLY</button>
+                <button class="cy-button cy-button--danger" id="serial-disconnect-btn" disabled>DISCONNECT LIVE</button>
+                <span id="serial-live-state" class="serial-live-state">● OFFLINE / NO PORT OPEN</span>
+              </div>
+              <div class="action-row">
+                <button class="cy-button cy-button--primary" id="demo-connect-btn">CONNECT DEMO</button>
+                <button class="cy-button" id="demo-scan-btn" disabled>RUN DEMO SCAN</button>
+                <button class="cy-button cy-button--danger" id="demo-stop-btn" disabled>STOP DEMO SCAN</button>
+                <button class="cy-button" id="demo-disconnect-btn" disabled>DISCONNECT DEMO</button>
+              </div>
+            </section>
+            <section class="panel navi-panel">
+              <div class="navi-orbit"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core">N</div><span class="orbit-node node-a"></span><span class="orbit-node node-b"></span><span class="orbit-node node-c"></span></div>
+              <div class="navi-copy"><div class="eyebrow">/dev/navi0</div><h2>THE WIRED IS <em>WAITING</em></h2><p>“No matter where you go, everyone's connected.”</p><span class="navi-state"><i class="dot dot-amber"></i> NAVI STANDBY</span></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-networks">
+          <div class="page-heading"><div><div class="eyebrow">marauder@local:~$ ./networks --list</div><h1>NETWORK <em>INTELLIGENCE</em></h1><p>Passive observation table. No live data is available in preview mode.</p></div><span class="status-pill status-warn"><i></i> NO DEVICE LINK</span></div>
+          <section class="panel full-panel"><div class="panel-heading"><div><div class="eyebrow">ACCESS POINTS // SYNTHETIC DATA</div><h2>OBSERVED <em>NETWORKS</em></h2></div><span class="panel-tag" id="network-record-count">0 DEMO RECORDS</span></div><p class="panel-description">DEMO rows are fictional examples. Live serial integration currently receives ESP32 text only; no Wi-Fi scan is performed.</p><div class="table-wrap"><table class="network-table"><thead><tr><th>SSID</th><th>BSSID</th><th>RSSI</th><th>CH</th><th>SECURITY</th></tr></thead><tbody id="network-page-rows"><tr class="empty-row"><td colspan="5"><span class="empty-glyph">⌁</span><strong>NO DEMO DATA</strong><small>Run a demo scan from the Overview page or console.</small></td></tr></tbody></table></div><div class="action-row"><button class="cy-button" id="network-demo-scan">RUN DEMO SCAN</button><button class="cy-button cy-button--danger" id="network-demo-stop" disabled>STOP DEMO SCAN</button></div></section>
+        </section>
+
+        <section class="view" id="view-console">
+          <div class="page-heading"><div><div class="eyebrow">marauder@local:~$ tty</div><h1>COMMAND <em>CONSOLE</em></h1><p>Local command simulator plus live, receive-only ESP32 serial output. Console input is never forwarded to hardware.</p></div><span class="status-pill status-warn"><i></i> LOCAL ONLY</span></div>
+          <section class="cy-terminal console-large">
+            <div class="cy-terminal__bar"><span class="cy-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cy-terminal__title">marauder@local:~/marauder-ui</span><span class="terminal-lock" id="terminal-mode-label">DEMO COMMANDS / LIVE RX AVAILABLE</span></div>
+            <div class="cy-terminal__body" id="terminal-output" role="log" aria-live="polite"><div><span class="cy-terminal__ok">[ OK ]</span> NAVI interface loaded.</div><div><span class="cy-terminal__ok">[ OK ]</span> Visual components ready.</div><div><span class="cy-terminal__warn">[ WAIT ]</span> Live serial is offline.</div><div><span class="cy-terminal__warn">[ NOTE ]</span> Live serial is receive-only. Console commands remain local.</div></div>
+            <form class="terminal-input-row" id="terminal-form"><label for="terminal-input">$</label><input id="terminal-input" autocomplete="off" spellcheck="false" placeholder="help | status | demo-connect | demo-scan | demo-stop | list -a"><button class="cy-button cy-button--small" type="submit">EXECUTE</button></form>
+          </section>
+        </section>
+
+        <section class="view" id="view-device">
+          <div class="page-heading"><div><div class="eyebrow">marauder@local:~$ ls /dev/esp32</div><h1>DEVICE <em>PROFILE</em></h1><p>ESP32 identification and receive-only serial monitoring.</p></div><span class="status-pill status-warn" id="device-live-pill"><i></i> SERIAL OFFLINE</span></div>
+          <div class="device-grid">
+            <section class="panel"><div class="panel-heading"><div><div class="eyebrow">TARGET BOARD</div><h2>ESP32 <em>DEVKIT</em></h2></div><span class="panel-tag">CLASSIC</span></div><dl class="spec-list"><div><dt>MODULE</dt><dd>ESP32-WROOM-32</dd></div><div><dt>CHIP</dt><dd>ESP32-D0WD-V3</dd></div><div><dt>FLASH</dt><dd>4 MiB</dd></div><div><dt>USB SERIAL</dt><dd>CP2102</dd></div><div><dt>PORT</dt><dd>/dev/ttyUSB0</dd></div><div><dt>BAUD</dt><dd>115200</dd></div></dl></section>
+            <section class="panel"><div class="panel-heading"><div><div class="eyebrow">SAFETY PROFILE</div><h2>PASSIVE <em>ONLY</em></h2></div><span class="status-pill status-warn"><i></i> NOT VALIDATED</span></div><ul class="safety-list"><li><span class="check-mark">✓</span> Passive observation is the intended profile.</li><li><span class="check-mark">✓</span> No transmit, deauthentication or credential-capture controls.</li><li><span class="check-mark">!</span> Firmware source must be reviewed and compiled before hardware actions.</li><li><span class="check-mark">✓</span> Live serial bridge is receive-only; no command writes are implemented.</li></ul></section>
+          </div>
+        </section>
+
+        <footer class="app-footer"><span>MARAUDER // NAVI INTERFACE</span><span>DEMO AP DATA · LIVE SERIAL RECEIVE-ONLY</span><span>BUILD 0.1.7</span></footer>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
