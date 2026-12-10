@@ -49,3 +49,5 @@ backups/
 firmware/source/
 firmware/build/
 firmware/.pio/
+
+firmware/candidates/

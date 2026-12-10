@@ -1,40 +1,51 @@
 # Checklist de publicação
 
-## Escopo de licença e terceiros
+Use esta lista antes de cada commit de release ou publicação pública.
 
-- [ ] Confirmar licença do checkout original Marauder e condições de redistribuição.
-- [ ] Revisar licença e avisos de cada submódulo; não presumir que MIT do firmware cubra conteúdo externo.
-- [ ] Confirmar proveniência/autoria e escopo da adaptação Cyberdeck UI; conservar o aviso MIT existente.
-- [x] Proprietário autorizou MIT exclusivamente para o código original do software host; escopo registrado em `LICENSE` e nos READMEs.
-- [ ] Atualizar URL do clone e versão após criação do repositório remoto.
+## Evidências visuais
 
-## Higiene do repositório
+- [x] `marauder-security-banner.png` — arte ilustrativa da capa.
+- [x] `hardware-overview.jpg` — foto do conjunto ESP32, LCD e TUI.
+- [x] `lcd-display.jpg` — detalhe do LCD.
+- [x] `tui-v05.png` — TUI V05.
+- [x] `live-audit.png` — LIVE AUDIT.
+- [x] `web-dashboard.png` e `web-dashboard-details.png` — painel Web RX-only.
+- [x] `lab-mode.png` — cenário sintético.
+- [x] `docs/visuals/README.md` descreve a origem e os limites de cada imagem.
 
-- [ ] Revisar `git status` e permitir somente código-fonte, documentação, testes, scripts e avisos de terceiros aprovados.
-- [ ] Não publicar backups de flash, binários privados, logs domésticos, CSV/JSONL reais, SSIDs/BSSIDs privados, credenciais, `.qa-backups/`, temporários, `.venv/` ou builds não aprovados.
-- [ ] Revisar diffs e executar testes sem alegar resultados de hardware não realizados.
-- [ ] Fazer capturas próprias da TUI em DEMO, LAB MODE offline e painel web demo. Não fabricar fotos, placas ou resultados; evitar dados Wi-Fi reais.
-- [ ] Registrar hash/versão do firmware usado na validação física e anexar resultados somente após teste real.
+Revise SSIDs, BSSIDs, usuários, caminhos locais e metadados das imagens antes de compartilhar. O proprietário autorizou manter os identificadores das próprias redes de teste, mas isso não deve ser interpretado como autorização para divulgar dados de terceiros.
 
-## Prontidão técnica
+## Conteúdo e qualidade
 
-- [ ] Todos os testes automatizados executados em ambiente que permita sockets loopback.
-- [ ] Checklist de hardware V05 concluído.
-- [ ] Reproduzir instalação limpa em clone fora do diretório de desenvolvimento.
-- [ ] Validar textos PT/EN e links relativos.
+- [ ] Confirmar links relativos, nomes dos arquivos e renderização do README no GitHub.
+- [ ] Substituir informações de clone por URL pública correta, caso necessário.
+- [ ] Revisar PT/EN para manter o mesmo escopo e as mesmas limitações.
+- [ ] Executar testes host, TUI e Web em um ambiente que permita loopback.
+- [ ] Revisar alterações pendentes e executar `git diff --check`.
+- [ ] Revisar `git status` e inspecionar todos os arquivos não rastreados antes de `git add`.
+
+## Firmware e dados locais
+
+- [ ] Inspecionar `firmware/candidates/` antes de decidir se qualquer arquivo pertence ao repositório público.
+- [ ] Não incluir backups de flash, `.bin`, `.elf`, dumps, logs domésticos, CSV/JSONL reais, credenciais, `.venv/`, caches ou temporários sem decisão explícita.
+- [ ] Se firmware for publicado em release separado, revisar licença, proveniência, dependências, hashes e documentação de gravação separadamente.
+- [ ] Não alegar detecção real de deauth/flood: esses eventos permanecem sintéticos no LAB MODE.
+- [ ] Preservar `LICENSE`, `THIRD_PARTY_NOTICES.md` e avisos por componente.
+
+## Prontidão de release
+
+- [x] Build e upload manuais do firmware reportados pelo mantenedor em 10/12/2026.
+- [x] Teste prático de TUI V05, LIVE AUDIT, LCD, Web RX-only e cenário `inventory-change` reportado em 10/12/2026.
+- [ ] Reproduzir o build a partir de manifesto versionado.
+- [ ] Confirmar F11, F12 e exportações em teste dedicado.
+- [ ] Finalizar testes HTTP fora de sandbox que bloqueie loopback.
+- [ ] Validar Windows/macOS em máquinas reais antes de declarar suporte estável.
+- [ ] Criar tag de release somente após resolver os itens aplicáveis.
 
 ## Texto curto para GitHub
 
-Ferramentas Linux de observação passiva com ESP32, análise de inventário Wi-Fi e laboratório offline de eventos sintéticos, com TUI, LIVE AUDIT e painel serial RX-only.
+Ferramentas Python para observação passiva de Wi-Fi com ESP32, análise defensiva de inventário, TUI V05, LIVE AUDIT, painel serial Web RX-only e LAB MODE offline com dados sintéticos.
 
-## Rascunho para LinkedIn
+## Nota de evolução
 
-Estou preparando o MARAUDER SECURITY, um projeto open source de ferramentas Linux para observação passiva de redes Wi-Fi com ESP32 e análise defensiva de inventário.
-
-A versão de staging reúne uma TUI em terminal, LIVE AUDIT com exportação de evidências, uma bridge web serial estritamente RX-only e um LAB MODE offline com eventos sintéticos claramente identificados. O laboratório demonstra como interpretar mudanças de inventário e padrões de eventos sem transmitir quadros ou interagir com redes reais.
-
-O foco é segurança por padrão, portabilidade Linux e transparência sobre limites: SSIDs repetidos ou sinais fracos não provam vulnerabilidade, e o firmware atual não expõe métricas suficientes para afirmar detecção real de eventos de desautenticação/flood.
-
-A validação física da V05 e a decisão final da licença do host ainda estão pendentes. Publicarei resultados e capturas somente depois dessas revisões.
-
-#ESP32 #EmbeddedSystems #CyberSecurity #OpenSource #Linux #DefensiveSecurity
+O projeto está em desenvolvimento contínuo. Correções, melhorias de usabilidade, compatibilidade e documentação serão adicionadas conforme testes e revisões forem concluídos.

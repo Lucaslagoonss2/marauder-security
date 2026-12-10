@@ -1,42 +1,65 @@
-# Status da preparação do release
+# Status de auditoria e validação
 
-Revisão do conteúdo de `release-staging/` em 2026-12-09. A seleção local do primeiro release foi preparada. A suíte HTTP completa ainda precisa de execução em host com loopback habilitado e a validação física V05 permanece pendente. O proprietário autorizou MIT exclusivamente para o código original host; veja `LICENSE` para o escopo.
+**Atualizado em:** 10 de dezembro de 2026
 
-## Implementado e inspecionado
+Este documento separa resultados de revisão automatizada, resultados reportados durante a sessão prática no hardware e itens que ainda precisam de validação. A palavra “validado” neste documento refere-se ao ambiente específico testado, não a uma certificação independente.
 
-- Caminhos XDG e fallback por `Path.home()`; diretórios relativos XDG inválidos são ignorados.
-- Portas via `serial.tools.list_ports`: `/dev/ttyUSB*` e `/dev/ttyACM*` em Linux, `COMx` no Windows e `/dev/cu.*`/`/dev/tty.*` no macOS; identificação CP2102 VID 10C4/PID EA60 quando disponível, seleção manual e prompt para múltiplas portas.
-- Exclusividade serial ativada apenas em POSIX (`exclusive=True`); no Windows, abertura usa o backend COM do PySerial sem parâmetro POSIX.
-- Diretórios específicos para Linux/XDG, Windows/`LOCALAPPDATA` e macOS/Library; instaladores e requirements por plataforma; camada de importação curses e `windows-curses`.
-- TUI com allowlist serial fixa, exclusividade PySerial e entrada de comando normalizada; LIVE AUDIT salva JSON, CSV e JSONL sem gravar automaticamente o usuário Linux.
-- `USER:` usa `getpass.getuser()` com fallback e pode ser ocultado por `MARAUDER_SHOW_USER=0`.
-- Análise apresenta indicadores descritivos e limitações, sem declarar vulnerabilidade por SSID repetido ou RSSI.
-- LAB MODE offline em `host/lab_mode.py`; não importa serial. Dados são identificados como `DEMO/SYNTHETIC`.
-- Bridge web permanece vinculada a `127.0.0.1`, RX-only, allowlist de porta, `Host`/`Origin`/`Content-Type`, tamanho máximo do corpo, exclusividade serial e limite de 120 requisições por cliente/minuto.
-- Exportação CSV protege texto iniciado por fórmula de planilha, mantendo RSSI numérico válido.
-- Instalador cria venv, instala dependência pinada, não usa sudo e não grava firmware.
+## Resumo do estado
 
-## Testes executados nesta revisão
+- **Host Linux / Arch:** ambiente de referência usado na sessão.
+- **TUI V05:** executada em conexão LIVE com ESP32 DevKit V1; observação passiva, lista de APs e abertura do LIVE AUDIT foram demonstradas.
+- **LCD:** inicialização reportada pela serial e exibição de estados na tela 16×2 fotografada.
+- **Painel Web:** conexão RX-only estabelecida em `/dev/ttyUSB0` a 115200 baud; o endpoint informou `connected: true` e recebeu mensagens de boot/banner.
+- **LAB MODE:** cenário `inventory-change` executado e saída `DEMO/SYNTHETIC` conferida.
+- **Windows/macOS:** continuam experimentais; os testes com mocks não equivalem a validação em máquinas reais.
 
-- `unittest host/tests`: 13 testes passaram em Arch Linux.
-- `unittest host/tui/tests`: 10 testes passaram.
-- `unittest host/web_rx_only/tests`: 4 testes mockados de serial e 1 teste de limite passaram. A classe HTTP não iniciou: `PermissionError: Operation not permitted` ao criar socket loopback no sandbox.
-- `py_compile` dos módulos host: passou.
-- `bash -n` dos scripts: passou.
-- Execução do cenário `management-events`: passou e emitiu JSON marcado `DEMO/SYNTHETIC`.
-- Instalação limpa em cópia temporária: falhou ao buscar `pyserial==3.5` porque o sandbox não tem acesso ao índice nem wheel disponível no cache. A cópia anterior que carregava `.venv` não conta como instalação limpa. Instaladores Windows/macOS não foram executados.
-- Testes simulados de Windows/macOS cobrem nomes de portas, caminhos, opções de exclusividade e validação da bridge. Não foram executados instaladores/terminais nem comunicação serial em máquinas Windows/macOS.
-- `install-macos.sh` passou em `bash -n`; PowerShell não está disponível neste ambiente, portanto `install.ps1`/`run.ps1` não foram executados.
-- `git diff --check`: sem saída, mas o checkout não rastreia os arquivos de release; esse comando isolado não cobre conteúdo não rastreado.
+## Sessão prática de 10/12/2026
 
-Esses testes verificam código host, não firmware, rádio ou hardware. As suítes HTTP completas devem ser executadas em máquina que permita loopback. A instalação limpa depende de acesso ao índice de pacotes e deve ser repetida fora do sandbox.
+O mantenedor reportou os seguintes resultados:
 
-## Firmware e hardware
+1. Compilação manual do firmware Marauder v1.20.0 com Arduino CLI 1.5.1, pacote `esp32:esp32` 3.3.4 e alvo `esp32:esp32:esp32:PartitionScheme=min_spiffs,FlashSize=4M`.
+2. Resultado de build informado: 1.092.843 bytes de programa (55% do espaço disponível indicado pelo compilador) e 60.136 bytes de variáveis globais (18% da RAM indicada).
+3. Upload manual concluído, seguido de reset via RTS.
+4. CP2102 identificado como USB `10c4:ea60`. A porta mudou entre `/dev/ttyUSB1` e `/dev/ttyUSB0` ao reconectar o dispositivo.
+5. Mensagens seriais incluíram `[LCD] Inicializado`, firmware `v1.20.0` e `Custom: lucas-rodrigues1100`.
+6. TUI V05 abriu sessão LIVE, exibiu estado do Wi-Fi e redes listadas pelo firmware; a captura de hardware mostra três entradas no inventário daquela sessão.
+7. LIVE AUDIT foi aberto pela TUI com `F8`.
+8. Painel Web conectado em RX-only e recebeu linhas de boot/banner. A interface Web foi ajustada para restaurar o estado de conexão reportado pelo endpoint após atualização do navegador.
+9. `./run.sh --lab --scenario inventory-change` foi executado e retornou eventos artificiais com classificação `DEMO/SYNTHETIC`.
 
-A revisão de fonte documentada em `DEVKIT_HEADLESS.md` relata estado do rádio, lista de APs e observações beacon disponíveis. Não há contadores/metadados suficientes para afirmar detecção passiva real de desautenticação ou Beacon Flood; esses casos aparecem somente em simulação.
+Os resultados acima foram observados no equipamento e ambiente do mantenedor. Não representam validação em todas as combinações de placa, driver, sistema operacional ou firmware.
 
-O proprietário informou validação física anterior da V04. Isso não comprova V05. Nenhum ESP32 foi conectado ou acionado nesta revisão. Use a checklist em `HARDWARE-CHECKLIST.md`.
+## Testes automatizados registrados na revisão anterior
 
-## Licença e publicação
+A revisão anterior registrou:
 
-O firmware upstream informa MIT, sujeito a revisão de submódulos e avisos; nenhum firmware foi incluído no pacote. O painel inclui aviso MIT para trechos adaptados de Cyberdeck UI. A licença MIT do host limita-se ao código original host e não substitui esses avisos. Antes da publicação, revise a allowlist descrita em `RELEASE-CHECKLIST.md`.
+- `unittest host/tests`: 13 testes aprovados em Arch Linux.
+- `unittest host/tui/tests`: 10 testes aprovados.
+- `unittest host/web_rx_only/tests`: testes mockados de serial e limite de requisições aprovados; a classe HTTP completa não iniciou no sandbox porque a criação do socket loopback foi negada (`PermissionError: Operation not permitted`).
+- Análise sintática Python e `bash -n` dos scripts: aprovadas.
+- Instalação limpa temporária: não concluída no sandbox por falta de acesso ao índice de pacotes e ausência da wheel PySerial no cache.
+- Instaladores e comunicação serial reais em Windows/macOS: não executados.
+
+Os resultados precisam ser repetidos em ambiente apropriado quando houver mudanças relevantes. Consulte a suíte atual antes de publicar uma nova versão.
+
+## Firmware e perfil passivo
+
+O firmware v1.20.0 foi compilado e enviado ao hardware durante a sessão de 10/12/2026. A documentação do perfil headless descreve guards de compilação, allowlist de comandos, observação Wi-Fi e bloqueio de Bluetooth por precaução com NVS.
+
+A revisão de código não equivale a uma medição RF independente. Não foi feita uma auditoria binária independente nem instrumentação externa para certificar que qualquer versão compilada jamais transmite. A documentação deve descrever a implementação e os testes observados sem usar linguagem de certificação.
+
+O firmware e seu código-fonte upstream são mantidos separadamente do pacote host. A presença de uma pasta local `firmware/candidates/` não significa que seus conteúdos estejam revisados ou prontos para publicação. Inspecione-a arquivo por arquivo antes de qualquer `git add`.
+
+## Pendências conhecidas
+
+- Reproduzir o build do firmware por meio de um manifesto versionado e independente.
+- Registrar hashes e proveniência das bibliotecas Arduino usadas no build manual.
+- Executar a suíte HTTP completa fora de ambientes que bloqueiem sockets loopback.
+- Confirmar F11 auto refresh, F12 CSV e os artefatos exportados em teste dedicado.
+- Ampliar validação em outras distribuições Linux.
+- Executar instalações e testes físicos reais em Windows/macOS antes de remover o estado experimental.
+- Continuar revisão de segurança, permissões, dados locais e avisos de terceiros antes de cada publicação.
+
+## Licença
+
+`LICENSE` cobre somente o código original do software host MARAUDER SECURITY. Não substitui licenças nem avisos de firmware upstream, bibliotecas, submódulos, fontes ou componentes de terceiros.

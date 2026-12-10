@@ -206,6 +206,19 @@
     serialLiveState.textContent = connected ? `● LIVE RX ACTIVE / ${port} / 115200` : '● OFFLINE / NO PORT OPEN';
     serialLiveState.classList.toggle('connected', connected);
     if (connected) {
+      const overviewPill = document.querySelector('#view-overview .heading-status .status-pill');
+      if (overviewPill) {
+        overviewPill.className = 'status-pill status-ok';
+        overviewPill.innerHTML = '<i></i> ESP32 LINK ACTIVE';
+      }
+
+      const serialMetricValue = document.querySelector('#metric-serial-state')
+        ?.closest('.metric-card')?.querySelector('.metric-value');
+      if (serialMetricValue) serialMetricValue.textContent = port;
+
+      const overviewText = document.querySelector('#view-overview .page-heading p');
+      if (overviewText) overviewText.textContent = 'ESP32 serial receive-only link active.';
+
       $('top-device-indicator').innerHTML = '<i class="dot dot-green"></i> LIVE SERIAL RX';
       setStatusHtml('metric-device-state', 'green', 'SERIAL LINK OPEN');
       setStatusHtml('metric-serial-state', 'green', port);
@@ -216,6 +229,19 @@
       $('device-live-pill').innerHTML = '<i></i> SERIAL RX ACTIVE';
     } else {
       if (!demoConnected) {
+        const overviewPill = document.querySelector('#view-overview .heading-status .status-pill');
+        if (overviewPill) {
+          overviewPill.className = 'status-pill status-warn';
+          overviewPill.innerHTML = '<i></i> DEVICE NOT CONNECTED';
+        }
+
+        const serialMetricValue = document.querySelector('#metric-serial-state')
+          ?.closest('.metric-card')?.querySelector('.metric-value');
+        if (serialMetricValue) serialMetricValue.textContent = 'NOT SELECTED';
+
+        const overviewText = document.querySelector('#view-overview .page-heading p');
+        if (overviewText) overviewText.textContent = 'Local terminal session initialized. Awaiting validated ESP32 link.';
+
         $('top-device-indicator').innerHTML = '<i class="dot dot-amber"></i> DEMO DISCONNECTED';
         setStatusHtml('metric-device-state', 'amber', 'NOT CONNECTED');
         setStatusHtml('metric-serial-state', 'amber', 'NOT VERIFIED');
@@ -249,6 +275,18 @@
       const response = await fetch('/api/serial/status', { cache: 'no-store' });
       if (!response.ok) return;
       const state = await response.json();
+
+      // Restore the actual serial connection after browser load or refresh.
+      if (state.connected) {
+        const livePort = state.port || serialPortInput.value.trim();
+        if (!liveConnected || serialPortInput.value.trim() !== livePort) {
+          serialPortInput.value = livePort;
+          setLiveUi(true, livePort);
+        }
+      } else if (liveConnected) {
+        setLiveUi(false);
+      }
+
       appendSerialLines(state.lines || []);
       if (state.error) {
         logTerminal(`Serial bridge: ${state.error}`, 'error');
